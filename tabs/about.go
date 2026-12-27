@@ -93,7 +93,7 @@ func (a About) View() tea.View {
 	}
 
 	mainContent := strings.Join([]string{
-		a.rendered,
+		rendered,
 		"",
 		avail,
 		"",

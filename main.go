@@ -2,15 +2,11 @@ package main
 
 import (
 	"context"
-	"crypto/ed25519"
-	"crypto/rand"
-	"encoding/pem"
 	"errors"
 	"fmt"
 	"net"
 	"os"
 	"os/signal"
-	"path/filepath"
 	"strings"
 	"syscall"
 	"time"
@@ -23,7 +19,6 @@ import (
 
 	"charm.land/ssh"
 	"github.com/Pratyay360/pratyaysh/tabs"
-	xssh "golang.org/x/crypto/ssh"
 )
 
 const (
@@ -40,10 +35,6 @@ var tabNames = []string{
 
 func main() {
 	keyPath := hostKeyPath()
-	if err := ensureHostKey(keyPath); err != nil {
-		log.Error("Failed to ensure host key", "path", keyPath, "error", err)
-		os.Exit(1)
-	}
 
 	server, err := wish.NewServer(
 		wish.WithAddress(net.JoinHostPort(host, port)),
@@ -97,35 +88,6 @@ func hostKeyPath() string {
 		return "/.ssh/ssh"
 	}
 	return ".ssh/ssh"
-}
-
-func ensureHostKey(path string) error {
-	if _, err := os.Stat(path); err == nil {
-		return nil
-	} else if !errors.Is(err, os.ErrNotExist) {
-		return err
-	}
-
-	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
-		return err
-	}
-
-	_, priv, err := ed25519.GenerateKey(rand.Reader)
-	if err != nil {
-		return err
-	}
-
-	block, err := xssh.MarshalPrivateKey(priv, "")
-	if err != nil {
-		return err
-	}
-
-	if err := os.WriteFile(path, pem.EncodeToMemory(block), 0o600); err != nil {
-		return err
-	}
-
-	log.Info("Generated SSH host key", "path", path)
-	return nil
 }
 
 func loggingMiddleware(next ssh.Handler) ssh.Handler {

@@ -2,6 +2,8 @@
 go = "latest"
 sops = "latest"
 golangci-lint = "latest"
+goreleaser = "latest"
+golines = "latest"
 
 [deps]
 go = { auto = true }

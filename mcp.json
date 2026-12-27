@@ -1,0 +1,8 @@
+{
+  "mcp": {
+    "railway": {
+      "type": "remote",
+      "url": "https://mcp.railway.com"
+    }
+  }
+}

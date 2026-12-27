@@ -99,7 +99,9 @@ func (a About) View() tea.View {
 		"",
 	}, "\n")
 
-	help := mutedStyle.Render("↑/↓ j/k: focus • ctrl+click link to open • g/G scroll • tab to switch")
+	help := mutedStyle.Render(
+		"↑/↓ j/k: focus • ctrl+click link to open • g/G scroll • tab to switch",
+	)
 
 	return tea.NewView(mainContent + "\n---FOOTER---\n" + help)
 }

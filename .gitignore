@@ -5,3 +5,5 @@ kube/pratyaysh-pod.yaml
 caddy/data/
 caddy/config/
 .env
+# Added by goreleaser init:
+dist/

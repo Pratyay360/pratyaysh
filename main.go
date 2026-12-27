@@ -98,7 +98,15 @@ func loggingMiddleware(next ssh.Handler) ssh.Handler {
 		user := sess.User()
 		log.Info("session start", "user", user, "remote", remote, "term", pty.Term)
 		next(sess)
-		log.Info("session end", "user", user, "remote", remote, "duration", time.Since(start).Round(time.Millisecond).String())
+		log.Info(
+			"session end",
+			"user",
+			user,
+			"remote",
+			remote,
+			"duration",
+			time.Since(start).Round(time.Millisecond).String(),
+		)
 	}
 }
 
@@ -259,9 +267,9 @@ func (m model) View() tea.View {
 	// Split into main scrollable content and fixed footer
 	mainContent := rawContent
 	footer := ""
-	if idx := strings.Index(rawContent, "---FOOTER---"); idx != -1 {
-		mainContent = strings.TrimSpace(rawContent[:idx])
-		footer = strings.TrimSpace(rawContent[idx+len("---FOOTER---"):])
+	if before, after, ok := strings.Cut(rawContent, "---FOOTER---"); ok {
+		mainContent = strings.TrimSpace(before)
+		footer = strings.TrimSpace(after)
 	}
 	overhead := 5
 	maxContentHeight := m.height - overhead

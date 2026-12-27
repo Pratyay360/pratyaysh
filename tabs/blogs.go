@@ -136,7 +136,13 @@ func (b Blogs) View() tea.View {
 
 	switch {
 	case b.loading:
-		return tea.NewView(mutedStyle.Render("Fetching articles from blogs_md…") + "\n---FOOTER---\n" + mutedStyle.Render("g/G scroll • tab to switch"))
+		return tea.NewView(
+			mutedStyle.Render(
+				"Fetching articles from blogs_md…",
+			) + "\n---FOOTER---\n" + mutedStyle.Render(
+				"g/G scroll • tab to switch",
+			),
+		)
 	case b.err != nil:
 		mainContent := strings.Join([]string{
 			errorStyle.Render("Could not load blogs."),
@@ -144,7 +150,9 @@ func (b Blogs) View() tea.View {
 			"",
 			mutedStyle.Render("r: retry"),
 		}, "\n")
-		return tea.NewView(mainContent + "\n---FOOTER---\n" + mutedStyle.Render("g/G scroll • tab to switch"))
+		return tea.NewView(
+			mainContent + "\n---FOOTER---\n" + mutedStyle.Render("g/G scroll • tab to switch"),
+		)
 	case len(b.articles) == 0:
 		mainContent := strings.Join([]string{
 			mutedStyle.Render("Nothing published yet."),
@@ -152,7 +160,9 @@ func (b Blogs) View() tea.View {
 			mutedStyle.Render("Add markdown files to github.com/pratyay360/blogs_md"),
 			mutedStyle.Render("r: retry"),
 		}, "\n")
-		return tea.NewView(mainContent + "\n---FOOTER---\n" + mutedStyle.Render("g/G scroll • tab to switch"))
+		return tea.NewView(
+			mainContent + "\n---FOOTER---\n" + mutedStyle.Render("g/G scroll • tab to switch"),
+		)
 	}
 
 	rows := make([]string, len(b.articles))
@@ -189,7 +199,6 @@ func (b Blogs) View() tea.View {
 				Margin(1).
 				Render(strings.TrimSpace(rendered))
 		} else {
-			// fallback to raw preview on render error
 			previewBox = lipgloss.NewStyle().
 				Width(width - 2).
 				Foreground(Muted).
@@ -205,6 +214,8 @@ func (b Blogs) View() tea.View {
 		mainContent += "\n\n" + previewBox
 	}
 
-	help := mutedStyle.Render("Up/Down j/k: select • enter: reload preview • r: refresh • g/G scroll • ctrl+click link to open")
+	help := mutedStyle.Render(
+		"Up/Down j/k: select • enter: reload preview • r: refresh • g/G scroll • ctrl+click link to open",
+	)
 	return tea.NewView(mainContent + "\n---FOOTER---\n" + help)
 }

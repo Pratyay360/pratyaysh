@@ -24,7 +24,12 @@ const contentURL = "https://raw.githubusercontent.com/pratyay360/blogs_md/main/"
 
 // QueryBlogs fetches the full git tree and returns only markdown blobs.
 func QueryBlogs(ctx context.Context) ([]BlogArticle, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://api.github.com/repos/pratyay360/blogs_md/git/trees/main?recursive=1", nil)
+	req, err := http.NewRequestWithContext(
+		ctx,
+		http.MethodGet,
+		"https://api.github.com/repos/pratyay360/blogs_md/git/trees/main?recursive=1",
+		nil,
+	)
 	if err != nil {
 		return nil, fmt.Errorf("blogs: build request: %w", err)
 	}
@@ -65,7 +70,6 @@ func QueryBlogs(ctx context.Context) ([]BlogArticle, error) {
 		if !strings.HasSuffix(strings.ToLower(a.Path), ".md") {
 			continue
 		}
-		// normalize title from filename
 		base := path.Base(a.Path)
 		title := strings.TrimSuffix(base, path.Ext(base))
 		title = strings.ReplaceAll(title, "-", " ")

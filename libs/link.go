@@ -1,6 +1,6 @@
 package libs
 
-import "github.com/charmbracelet/x/ansi"
+import "charm.land/lipgloss/v2"
 
 func Link(url, label string) string {
 	if url == "" {
@@ -9,5 +9,5 @@ func Link(url, label string) string {
 	if label == "" {
 		label = url
 	}
-	return ansi.SetHyperlink(url) + label + ansi.ResetHyperlink()
+	return lipgloss.NewStyle().Hyperlink(url).Render(label)
 }

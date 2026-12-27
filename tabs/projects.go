@@ -6,33 +6,24 @@ import (
 )
 
 type Projects struct {
-	width     int
-	rendered  string
-	lastWidth int
+	width    int
+	rendered string
 }
 
 func NewProjects(width int) Projects {
-	p := Projects{
-		width: width,
-	}
-	return p.renderContent()
+	return Projects{width: width}.renderContent()
 }
 
 func (p Projects) renderContent() Projects {
-	w := contentWidth(p.width)
-	rendered, err := projects.RenderMarkdown(w)
-	if err != nil {
-		p.rendered = projects.ProjectMD
-	} else {
+	if rendered, err := projects.RenderMarkdown(contentWidth(p.width)); err == nil {
 		p.rendered = rendered
+	} else {
+		p.rendered = projects.ProjectMD
 	}
-	p.lastWidth = p.width
 	return p
 }
 
-func (p Projects) Init() tea.Cmd {
-	return nil
-}
+func (p Projects) Init() tea.Cmd { return nil }
 
 func (p Projects) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
@@ -48,18 +39,10 @@ func (p Projects) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (p Projects) View() tea.View {
-	width := contentWidth(p.width)
 	rendered := p.rendered
-	if rendered == "" || p.width != p.lastWidth {
-		if r, err := projects.RenderMarkdown(width); err == nil {
-			rendered = r
-		} else {
-			rendered = projects.ProjectMD
-		}
+	if rendered == "" {
+		rendered = projects.ProjectMD
 	}
-
 	help := mutedStyle.Render("r: reload • g/G scroll • tab to switch")
-	content := rendered + "\n---FOOTER---\n" + help
-
-	return tea.NewView(content)
+	return tea.NewView(rendered + "\n" + FooterSeparator + "\n" + help)
 }

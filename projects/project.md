@@ -1,17 +1,19 @@
 # Projects
 
-## project 1
-A dummy project  
-[https://github.com/pratyay360/pratyaysh](https://github.com/pratyay360/pratyaysh)
+## LightCms
+A git based CMS for static site generators.
+[https://github.com/light-cms/lightcms](https://github.com/light-cms/lightcms)
 
-## pratyaysh
-Interactive SSH-hosted terminal portfolio and resume built with Go, Wish, and Bubble Tea.
-[https://github.com/Pratyay360/pratyaysh](https://github.com/Pratyay360/pratyaysh)
+## Drawy
+Interactive Collaborative Drawing and planning app built to be 100% cloudflare native.
+[https://github.com/Pratyay360/drawy](https://github.com/Pratyay360/drawy)
 
-## blogs_md
-Markdown repository powering the dynamic blog engine and articles.
-[https://github.com/Pratyay360/blogs_md](https://github.com/Pratyay360/blogs_md)
+## ensor
+A cli tool for detecting and redacting sensitive information from codebase.
+[https://github.com/Pratyay360/ensor](https://github.com/Pratyay360/ensor)
 
-## lightcms
-Lightweight CMS for managing content and articles.
-[https://github.com/Pratyay360/lightcms](https://github.com/Pratyay360/lightcms)
+## toolbox-export
+A cli tool for virtually exporting apps installed inside toolbox containers.
+[https://github.com/Pratyay360/toolbox-export](https://github.com/Pratyay360/toolbox-export)
+
+And many more....

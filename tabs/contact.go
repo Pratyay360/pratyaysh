@@ -14,14 +14,12 @@ type contact struct {
 }
 
 type Contact struct {
-	width    int
 	selected int
 	contacts []contact
 }
 
-func NewContact(width int) Contact {
+func NewContact() Contact {
 	return Contact{
-		width: width,
 		contacts: []contact{
 			{label: "GitHub", url: "https://github.com/Pratyay360"},
 			{label: "LinkedIn", url: "https://linkedin.com/in/pratyay360"},
@@ -39,10 +37,7 @@ func NewContact(width int) Contact {
 func (c Contact) Init() tea.Cmd { return nil }
 
 func (c Contact) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	switch msg := msg.(type) {
-	case tea.WindowSizeMsg:
-		c.width = msg.Width
-	case tea.KeyPressMsg:
+	if msg, ok := msg.(tea.KeyPressMsg); ok {
 		switch msg.String() {
 		case "up", "k":
 			c.selected = (c.selected - 1 + len(c.contacts)) % len(c.contacts)

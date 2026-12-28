@@ -3,7 +3,8 @@
 The app runs as a containerized SSH server. The image is published to
 `ghcr.io/pratyay360/pratyaysh:latest` by GitHub Actions.
 The host key lives in `.ssh/ssh` (generated automatically ).
-It must be mounted into the container at `/.ssh` — the server binds port 2222.
+It must be mounted into the container at `/.ssh`.
+The server listens on port 22 by default. Set `SSH_PORT` to override the port.
 
 ## Building locally
 

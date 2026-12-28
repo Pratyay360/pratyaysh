@@ -20,8 +20,8 @@ import (
 )
 
 const (
-	host = "0.0.0.0"
-	port = "2222"
+	host        = "0.0.0.0"
+	defaultPort = "22"
 )
 
 func main() {
@@ -32,6 +32,7 @@ func main() {
 }
 
 func run() error {
+	port := listenPort()
 	keyPath := hostKeyPath()
 	server, err := wish.NewServer(
 		wish.WithAddress(net.JoinHostPort(host, port)),
@@ -75,6 +76,13 @@ func run() error {
 		return fmt.Errorf("shutdown: %w", err)
 	}
 	return nil
+}
+
+func listenPort() string {
+	if p := os.Getenv("SSH_PORT"); p != "" {
+		return p
+	}
+	return defaultPort
 }
 
 func hostKeyPath() string {

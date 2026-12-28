@@ -5,8 +5,6 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"net/url"
-	"os"
 	"strings"
 	"time"
 )
@@ -17,14 +15,6 @@ var httpClient = &http.Client{
 	Timeout: 10 * time.Second,
 }
 
-func githubToken() string {
-	if token := os.Getenv("GITHUB_TOKEN"); token != "" {
-		return token
-	}
-	return os.Getenv("GH_TOKEN")
-}
-
-// httpGet fetches rawURL, adding GitHub auth only for GitHub hosts.
 func httpGet(ctx context.Context, rawURL string, headers map[string]string) ([]byte, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
 	if err != nil {
@@ -33,10 +23,6 @@ func httpGet(ctx context.Context, rawURL string, headers map[string]string) ([]b
 	for key, value := range headers {
 		req.Header.Set(key, value)
 	}
-	if token := githubToken(); token != "" && isGitHubURL(rawURL) {
-		req.Header.Set("Authorization", "Bearer "+token)
-	}
-
 	resp, err := httpClient.Do(req)
 	if err != nil {
 		return nil, err
@@ -54,17 +40,4 @@ func httpGet(ctx context.Context, rawURL string, headers map[string]string) ([]b
 		return nil, fmt.Errorf("read body: %w", err)
 	}
 	return body, nil
-}
-
-func isGitHubURL(rawURL string) bool {
-	u, err := url.Parse(rawURL)
-	if err != nil || u.Scheme != "https" {
-		return false
-	}
-	switch u.Hostname() {
-	case "api.github.com", "raw.githubusercontent.com":
-		return true
-	default:
-		return false
-	}
 }
